@@ -23,9 +23,43 @@ print("\n\n\n")
 
 #READING THE TITANICSFILE
 
-data2 = pd.read_csv("lesson_3/titanic.csv")
+data2 = pd.read_csv("titanic.csv")
 print(data2.head())
 print(data2.head(18))
 print(data2.shape)
 print(data2.info())
 print(data2.describe())
+print("\n\n\n'")
+print(data2["Name"])
+print(data2[["Name","Sex","Age"]])
+
+print(data2["Age"].max())
+adult = data2[data2["Age"] >= 18]
+child = data2[data2["Age"] < 18]
+print(adult.head())
+print(child.head())
+print(adult.shape)
+print(child.shape)
+print(child["Fare"].max())
+print(adult["Fare"].max())
+
+
+#combining multiple conditions
+class_2_3 = data2[data2["Pclass"].isin([2,3])]
+print(class_2_3.head(7))
+print("\n\n\n")
+print(class_2_3[["Name","Pclass","Fare"]])
+
+print(class_2_3.shape)
+
+class_2_3__3 = data2[(data2["Pclass"] == 2) | (data2["Pclass"] == 3)]
+print("\n\n\n\n\nUsing or opperator")
+print(class_2_3__3[["Name","Pclass","Fare"]])
+print(class_2_3__3.shape)
+print("\n\n\n\n\n\n")      
+#Get the mean fare of Male travelling in Pclass 1
+males = data2[(data2["Pclass"] == 1) & (data2["Sex"] == "male")]
+print(males["Fare"].mean())
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+female = data2[(data2["Pclass"] == 1) & (data2["Sex"]== "female")]
+print(female["Fare"].mean())
